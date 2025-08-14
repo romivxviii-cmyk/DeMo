@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마이페이지 - 유소년 스포츠 재활팀</title>
+    <style>
+        /* 기본 스타일은 메인 페이지 CSS를 재사용합니다. */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #00c49a;
+        }
+
+        /* 탭 메뉴 스타일 */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3a3a3a;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            border: none;
+            color: #ccc;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #00c49a;
+            border-bottom: 2px solid #00c49a;
+        }
+
+        /* 탭 콘텐츠 스타일 */
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: #3a3a3a;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 폼 스타일 */
+        .my-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .my-form input, .my-form textarea, .my-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #555;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            border-radius: 5px;
+        }
+
+        .my-form .btn {
+            width: auto;
+            cursor: pointer;
+        }
+
+        /* 일지 테이블 스타일 */
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .log-table th, .log-table td {
+            padding: 12px;
+            border: 1px solid #555;
+            text-align: left;
+        }
+
+        .log-table th {
+            background-color: #00c49a;
+            color: #1e1e1e;
+        }
+
+        .log-table tr:hover {
+            background-color: #444;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo">재활팀 로고</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">홈</a></li>
+                        <li><a href="index.html#services">서비스 소개</a></li>
+                        <li><a href="trainers.html">트레이너 소개</a></li>
+                        <li><a href="index.html#contact">문의/상담</a></li>
+                        <li><a href="mypage.html" class="btn">로그아웃</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="mypage">
+        <div class="container">
+            <h2>선수 마이페이지</h2>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'injury-report')">부상 보고</button>
+                <button class="tab-btn" onclick="openTab(event, 'mental-coaching')">심리적 고민</button>
+                <button class="tab-btn" onclick="openTab(event, 'rehab-log')">재활/운동 일지</button>
+            </div>
+            
+            <div id="injury-report" class="tab-content active">
+                <h3>부상 보고하기</h3>
+                <form class="my-form">
+                    <label for="injury-date">날짜</label>
+                    <input type="date" id="injury-date" name="injury-date">
+                    
+                    <label for="injury-part">부상 부위</label>
+                    <select id="injury-part" name="injury-part">
+                        <option value="">부위를 선택하세요</option>
+                        <option value="발목">발목</option>
+                        <option value="무릎">무릎</option>
+                        <option value="허리">허리</option>
+                        <option value="어깨">어깨</option>
+                    </select>
+                    
+                    <label for="injury-desc">상세 증상 및 상황</label>
+                    <textarea id="injury-desc" name="injury-desc" rows="5" placeholder="언제, 어떻게, 어떤 증상이 나타났는지 구체적으로 작성해주세요."></textarea>
+                    
+                    <button type="submit" class="btn">제출하기</button>
+                </form>
+            </div>
+
+            <div id="mental-coaching" class="tab-content">
+                <h3>심리적 고민 털어놓기</h3>
+                <form class="my-form">
+                    <label for="mental-date">날짜</label>
+                    <input type="date" id="mental-date" name="mental-date">
+                    
+                    <label for="mental-topic">고민 주제</label>
+                    <input type="text" id="mental-topic" name="mental-topic" placeholder="예: 슬럼프, 경기 불안감">
+                    
+                    <label for="mental-desc">상세 내용</label>
+                    <textarea id="mental-desc" name="mental-desc" rows="5" placeholder="자유롭게 고민을 털어놓아주세요. 작성 내용은 담당 트레이너만 볼 수 있습니다."></textarea>
+                    
+                    <button type="submit" class="btn">제출하기</button>
+                </form>
+            </div>
+
+            <div id="rehab-log" class="tab-content">
+                <h3>나의 운동 일지</h3>
+                <p>담당 트레이너가 기록한 운동 일지와 측정 데이터를 확인할 수 있습니다.</p>
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>날짜</th>
+                            <th>운동 내용</th>
+                            <th>시간 / 횟수</th>
+                            <th>측정 데이터</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025-08-14</td>
+                            <td>무릎 재활 운동 (스쿼트)</td>
+                            <td>3세트 x 15회</td>
+                            <td>근력: 75kg, ROM: 120°</td>
+                        </tr>
+                        <tr>
+                            <td>2025-08-13</td>
+                            <td>발목 안정화 운동 (밴드 활용)</td>
+                            <td>5분 x 3세트</td>
+                            <td>균형 감각: 8점 (10점 만점)</td>
+                        </tr>
+                        </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">이용약관</a>
+                <a href="#">개인정보처리방침</a>
+                <a href="#">고객센터</a>
+            </div>
+            <p style="margin-top: 15px;">© 2025 유소년 스포츠 재활팀. All Rights Reserved.</p>
+            <div class="footer-ad">
+                <p>운동선수들을 위한 건강 보조제 및 스포츠 용품 광고</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            // 모든 탭 콘텐츠를 숨깁니다.
+            var tabcontent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            // 모든 탭 버튼의 active 클래스를 제거합니다.
+            var tablinks = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            // 클릭된 탭의 콘텐츠를 보여주고, 버튼에 active 클래스를 추가합니다.
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+        
+        // 페이지 로드 시 첫 번째 탭을 활성화
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("injury-report").style.display = "block";
+        });
+    </script>
+
+</body>
+</html>

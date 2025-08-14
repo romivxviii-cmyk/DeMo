@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>트레이너 소개 - 유소년 스포츠 재활팀</title>
+    <style>
+        /* 기본 스타일은 메인 페이지 CSS를 재사용합니다. */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .trainer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .trainer-card {
+            background-color: #3a3a3a;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .trainer-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .trainer-card h3 {
+            color: #00c49a;
+            margin-bottom: 5px;
+        }
+
+        .trainer-card p {
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        .portfolio-modal {
+            display: none; /* 초기에는 숨김 */
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #3a3a3a;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+
+        .close-btn {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+        }
+
+        .modal-profile img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            float: left;
+            margin-right: 20px;
+        }
+
+        .modal-profile h3 {
+            color: #00c49a;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="logo">재활팀 로고</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">홈</a></li>
+                        <li><a href="index.html#services">서비스 소개</a></a></li>
+                        <li><a href="trainers.html">트레이너 소개</a></li>
+                        <li><a href="index.html#contact">문의/상담</a></li>
+                        <li><a href="mypage.html" class="btn">로그인</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="trainers-page">
+        <div class="container">
+            <h2>전문 트레이너 소개</h2>
+            <div class="trainer-grid">
+                <div class="trainer-card" onclick="openModal('minjun')">
+                    <img src="https://via.placeholder.com/150" alt="김민준 트레이너 사진">
+                    <h3>김민준 트레이너</h3>
+                    <p>전문 분야: 축구 재활, 하체 부상</p>
+                </div>
+                <div class="trainer-card" onclick="openModal('seoyeon')">
+                    <img src="https://via.placeholder.com/150" alt="박서연 트레이너 사진">
+                    <h3>박서연 트레이너</h3>
+                    <p>전문 분야: 야구 재활, 어깨 및 팔꿈치</p>
+                </div>
+                <div class="trainer-card" onclick="openModal('dohyeon')">
+                    <img src="https://via.placeholder.com/150" alt="이도현 트레이너 사진">
+                    <h3>이도현 트레이너</h3>
+                    <p>전문 분야: 농구, 멘탈 코칭</p>
+                </div>
+                </div>
+        </div>
+    </section>
+
+    <div id="minjun-modal" class="portfolio-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('minjun')">&times;</span>
+            <div class="modal-profile">
+                <img src="https://via.placeholder.com/200" alt="김민준 트레이너">
+                <h3>김민준 트레이너 포트폴리오</h3>
+                <p><strong>자격:</strong> 물리치료사 면허, 한국 스포츠 심리학회 연수 수료</p>
+                <p><strong>경력:</strong> K리그 유소년팀 전담 트레이너 3년, 대학병원 스포츠 재활센터 근무</p>
+                <p><strong>전문 분야:</strong> 축구선수 무릎 부상 재활, 발목 안정화 프로그램 개발</p>
+                <p><strong>자기소개:</strong> "선수들이 부상으로 좌절하지 않고, 더 강해져서 돌아올 수 있도록 돕겠습니다."</p>
+                <p><strong>주요 성과:</strong> 다수 선수들의 성공적인 복귀 및 퍼포먼스 향상</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="seoyeon-modal" class="portfolio-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('seoyeon')">&times;</span>
+            <div class="modal-profile">
+                <img src="https://via.placeholder.com/200" alt="박서연 트레이너">
+                <h3>박서연 트레이너 포트폴리오</h3>
+                <p><strong>자격:</strong> 물리치료사 면허, 대한야구협회 공식 트레이너</p>
+                <p><strong>경력:</strong> 프로야구 2군팀 재활 트레이너, 청소년 야구팀 컨디셔닝 코치 5년</p>
+                <p><strong>전문 분야:</strong> 투수 어깨, 팔꿈치 부상 재활 및 예방, 유연성 증진</p>
+                <p><strong>자기소개:</strong> "과학적인 재활 프로그램으로 선수들의 부상 위험을 최소화하고, 최상의 상태를 유지하도록 돕습니다."</p>
+                <p><strong>주요 성과:</strong> 투구폼 분석을 통한 부상 위험 예측 및 개선</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">이용약관</a>
+                <a href="#">개인정보처리방침</a>
+                <a href="#">고객센터</a>
+            </div>
+            <p style="margin-top: 15px;">© 2025 유소년 스포츠 재활팀. All Rights Reserved.</p>
+            <div class="footer-ad">
+                <p>운동선수들을 위한 건강 보조제 및 스포츠 용품 광고</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openModal(trainerId) {
+            document.getElementById(trainerId + '-modal').style.display = 'flex';
+        }
+        function closeModal(trainerId) {
+            document.getElementById(trainerId + '-modal').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
